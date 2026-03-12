@@ -1,0 +1,66 @@
+<div class="task-list-container">
+  <h2>Tasks</h2>
+
+  <div *ngIf="errorMessage" class="error-banner">
+    <span>{{ errorMessage }}</span>
+    <button class="btn-close" (click)="clearError()">✕</button>
+  </div>
+
+  <!-- Add Task Form -->
+  <div class="add-task-form">
+    <h3>Add New Task</h3>
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="newTask.title"
+        placeholder="Task title *"
+        class="form-input"
+        (keyup.enter)="addTask()"
+      />
+    </div>
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="newTask.description"
+        placeholder="Description (optional)"
+        class="form-input"
+        (keyup.enter)="addTask()"
+      />
+    </div>
+    <button class="btn btn-primary" (click)="addTask()" [disabled]="!newTask.title.trim()">
+      Add Task
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Loading tasks...</div>
+
+  <!-- Task List -->
+  <div *ngIf="!loading">
+    <div *ngIf="tasks.length === 0" class="empty-state">
+      No tasks yet. Add one above!
+    </div>
+
+    <ul class="task-items" *ngIf="tasks.length > 0">
+      <li *ngFor="let task of tasks" class="task-item" [class.completed]="task.completed">
+        <div class="task-content">
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleComplete(task)"
+            class="task-checkbox"
+          />
+          <div class="task-info">
+            <span class="task-title">{{ task.title }}</span>
+            <span class="task-description" *ngIf="task.description">{{ task.description }}</span>
+          </div>
+        </div>
+        <button class="btn btn-danger" (click)="deleteTask(task.id!)">Delete</button>
+      </li>
+    </ul>
+
+    <div class="task-summary" *ngIf="tasks.length > 0">
+      {{ tasks.filter(t => t.completed).length }} / {{ tasks.length }} completed
+    </div>
+  </div>
+</div>
