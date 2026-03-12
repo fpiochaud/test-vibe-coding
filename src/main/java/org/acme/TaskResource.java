@@ -1,6 +1,7 @@
 package org.acme;
 
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -29,7 +30,7 @@ public class TaskResource {
 
     @POST
     @Transactional
-    public Response create(Task task) {
+    public Response create(@Valid Task task) {
         task.persist();
         return Response.status(Response.Status.CREATED).entity(task).build();
     }
@@ -37,7 +38,7 @@ public class TaskResource {
     @PUT
     @Path("/{id}")
     @Transactional
-    public Response update(@PathParam("id") Long id, Task updated) {
+    public Response update(@PathParam("id") Long id, @Valid Task updated) {
         Task task = Task.findById(id);
         if (task == null) {
             return Response.status(Response.Status.NOT_FOUND).build();
